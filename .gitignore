@@ -1,0 +1,16 @@
+config.json
+data/
+__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.work/
+.test-tmp/
+.qrdeps/
+.login/
+qr-login*.png
+.tools/
+github_token.txt
+.github_token
