@@ -5,6 +5,12 @@ on:
     # GitHub Actions 使用 UTC；*/5 表示约每 5 分钟检查一次（实际可能有延迟）
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      dingtalk_test:
+        description: "先发送一条钉钉测试消息"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -27,6 +33,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Optional DingTalk test
+        if: ${{ inputs.dingtalk_test }}
+        env:
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+          DINGTALK_KEYWORD: ${{ secrets.DINGTALK_KEYWORD }}
+          TZ: Asia/Shanghai
+        run: python monitor.py --config config.actions.json --test-push
 
       - name: Check Bilibili updates
         env:
