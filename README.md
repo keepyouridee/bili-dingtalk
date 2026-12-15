@@ -157,7 +157,7 @@ python3 -m unittest discover -s tests -v
    - `DINGTALK_SECRET`：加签密钥（使用自定义关键词时留空）
    - `DINGTALK_KEYWORD`：自定义关键词（使用加签时留空）
 5. 修改 `config.actions.json` 里的 `ups` 来增删监控对象。
-6. 打开 **Actions → Bilibili update to DingTalk → Run workflow** 手动触发一次。
+6. 打开 **Actions → Bilibili update to DingTalk → Run workflow** 手动触发一次。勾选 `dingtalk_test` 会先发一条钉钉测试消息，适合首次验证推送链路。
 
 第一次运行只会建立基线，不补发历史内容；之后发现新内容才推送。工作流会自动提交 `state/seen.sqlite3`，不要手动删除它，除非想重新建立基线。
 
