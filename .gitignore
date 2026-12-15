@@ -5,6 +5,7 @@ __pycache__/
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
+!state/seen.sqlite3
 .env
 .work/
 .test-tmp/
