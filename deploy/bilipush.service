@@ -1,0 +1,19 @@
+[Unit]
+Description=Bilibili UP monitor -> DingTalk
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/bilipush
+ExecStart=/usr/bin/python3 /opt/bilipush/monitor.py --config /opt/bilipush/config.json
+Environment=PYTHONUNBUFFERED=1
+# 可选：把 Cookie / Webhook 等凭据放在这个文件里（格式为 KEY=VALUE，建议 chmod 600）
+EnvironmentFile=-/etc/bilipush.env
+Restart=always
+RestartSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
