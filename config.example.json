@@ -1,0 +1,26 @@
+{
+  "ups": [
+    {
+      "mid": 123456789,
+      "name": "把这里换成要监控的 UP 主（name 可留空自动获取）"
+    }
+  ],
+  "bilibili": {
+    "cookie": "",
+    "pull_videos": true,
+    "pull_dynamics": true,
+    "max_items_per_up": 5,
+    "request_interval_seconds": 1.5,
+    "timeout_seconds": 15
+  },
+  "dingtalk": {
+    "webhook": "https://oapi.dingtalk.com/robot/send?access_token=请替换",
+    "secret": "SEC请替换",
+    "keyword": ""
+  },
+  "poll_interval_seconds": 300,
+  "push_on_first_run": false,
+  "max_text_chars": 400,
+  "db_path": "data/seen.sqlite3",
+  "log_level": "INFO"
+}
